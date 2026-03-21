@@ -203,7 +203,13 @@ function lista(){ document.execCommand("insertUnorderedList"); }
 function listaNum(){ document.execCommand("insertOrderedList"); }
 
 function alignText(tipo){
-  document.execCommand("justify"+tipo);
+  if(tipo === "left") document.execCommand("justifyLeft");
+  if(tipo === "center") document.execCommand("justifyCenter");
+  if(tipo === "right") document.execCommand("justifyRight");
+  if(tipo === "justify") document.execCommand("justifyFull");
+
+  // reforço visual (garante funcionamento)
+  document.getElementById("editor").style.textAlign = tipo;
 }
 
 function justifyText(){
